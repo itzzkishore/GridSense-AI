@@ -1,0 +1,423 @@
+/* ============================================
+   GRIDSENSE AI - INDUSTRIAL FUTURIST DESIGN SYSTEM
+   ============================================ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--surface-elevated);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--accent-primary);
+  --color-primary-foreground: var(--text-inverted);
+  --color-secondary: var(--accent-secondary);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-foreground: var(--text-primary);
+  --color-destructive: var(--grid-critical);
+  --color-destructive-foreground: var(--text-primary);
+  --color-border: var(--border-default);
+  --color-input: var(--border-default);
+  --color-ring: var(--accent-primary);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+/* ============================================
+   SINGLE BALANCED SLATE THEME (NO LIGHT/DARK TOGGLE)
+   ============================================ */
+
+:root,
+.dark {
+  /* Surface Colors — Balanced Mid-Tone Cool Slate */
+  --background: #1c2331;
+  --background-secondary: #171d29;
+  --surface: #232b3b;
+  --surface-elevated: #2c3548;
+  --surface-glass: rgba(35, 43, 59, 0.9);
+
+  /* Accents — Refined Engineering Palette */
+  --accent-primary: #38bdf8;
+  --accent-secondary: #f59e0b;
+  --accent-tertiary: #818cf8;
+
+  /* Status Colors — Crisp & Readable */
+  --grid-nominal: #34d399;
+  --grid-warning: #fbbf24;
+  --grid-critical: #f87171;
+
+  /* Status Aliases */
+  --accent-success: var(--grid-nominal);
+  --accent-warning: var(--grid-warning);
+
+  /* Text — Balanced High Contrast */
+  --text-primary: #eef2f6;
+  --text-secondary: #c3cddb;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+  --text-inverted: #0f172a;
+
+  /* Borders & Separation — Clearly Visible Hairlines */
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-default: rgba(148, 163, 184, 0.30);
+  --border-glow: rgba(56, 189, 248, 0.35);
+
+  /* Chart Specifics — Clear Gridlines & Axes */
+  --chart-grid: rgba(148, 163, 184, 0.16);
+  --chart-axis: #94a3b8;
+  --chart-prediction-fill: rgba(56, 189, 248, 0.15);
+
+  /* Subtle Elevation Shadows */
+  --shadow-dark: rgba(10, 15, 28, 0.45);
+  --shadow-light: rgba(255, 255, 255, 0.04);
+
+  /* Legacy compatibility (Shadcn) */
+  --foreground: var(--text-primary);
+  --card: var(--surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: var(--text-inverted);
+  --secondary: var(--background-secondary);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--background-secondary);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--surface-elevated);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--grid-critical);
+  --destructive-foreground: var(--text-primary);
+  --border: var(--border-default);
+  --input: var(--border-default);
+  --ring: var(--accent-primary);
+  --radius: 4px;
+}
+
+/* ============================================
+   INDUSTRIAL UTILITY CLASSES
+   ============================================ */
+
+/* Glass Panel with Backdrop Blur */
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius);
+}
+
+/* Subtle Accent Border for Active states */
+.glow-border {
+  border: 1px solid var(--accent-primary);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+.glow-border-orange {
+  border: 1px solid var(--accent-secondary);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.12);
+}
+
+/* Precision Data Container */
+.data-grid {
+  display: grid;
+  background-image:
+    linear-gradient(var(--chart-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--chart-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Monospace Data Text */
+.data-mono {
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Pulse Animation for Live Telemetry */
+@keyframes pulse-cyan {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 229, 255, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 229, 255, 0);
+  }
+}
+
+.animate-pulse-live {
+  animation: pulse-cyan 2s infinite;
+}
+
+/* ============================================
+   BASE STYLES OVERRIDE
+   ============================================ */
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .headline {
+    font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+.neu-raised:hover {
+  box-shadow:
+    10px 10px 20px var(--shadow-dark),
+    -10px -10px 20px var(--shadow-light);
+}
+
+/* Small raised variant */
+.neu-raised-sm {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow:
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
+}
+
+/* Flat with subtle shadow */
+.neu-flat {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow:
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
+}
+
+/* Pressed/Inset (for inputs, active states) */
+.neu-inset {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow:
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
+}
+
+/* Pressed state for buttons */
+.neu-pressed {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow:
+    inset 2px 2px 4px var(--shadow-dark),
+    inset -2px -2px 4px var(--shadow-light);
+}
+
+/* Convex (for circular buttons, toggles) */
+.neu-convex {
+  background: linear-gradient(145deg,
+      var(--shadow-light),
+      var(--shadow-dark));
+  border-radius: 50%;
+}
+
+/* Concave (for circular indicators) */
+.neu-concave {
+  background: linear-gradient(145deg,
+      var(--shadow-dark),
+      var(--shadow-light));
+  border-radius: 50%;
+}
+
+/* ============================================
+   THEME TRANSITION HANDLING
+   ============================================ */
+
+/* Default smooth transitions for theme-aware properties */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+/* Block transitions during theme switch to prevent flash */
+.theme-transitioning,
+.theme-transitioning * {
+  transition: none !important;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+  * {
+    border-color: var(--border-default);
+    outline-color: var(--ring);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  /* Ensure all text elements use semantic tokens */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--text-secondary);
+  }
+
+  span,
+  label {
+    color: inherit;
+  }
+
+  /* Override any Tailwind defaults that might break theme */
+  .text-foreground {
+    color: var(--text-primary) !important;
+  }
+
+  .text-muted-foreground {
+    color: var(--text-muted) !important;
+  }
+
+  .bg-background {
+    background-color: var(--background) !important;
+  }
+
+  .bg-card {
+    background-color: var(--surface) !important;
+  }
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-default) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--border-default);
+    border-radius: 3px;
+  }
+}
+
+/* ============================================
+   ANIMATION UTILITIES
+   ============================================ */
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   FOCUS STYLES
+   ============================================ */
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  button:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
