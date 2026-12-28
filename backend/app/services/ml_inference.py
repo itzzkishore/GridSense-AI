@@ -114,7 +114,7 @@ class MLInferenceService:
     - Thread-safe predictions
     """
 
-    def __init__(self, region_code: str = "SWISS_GRID"):
+    def __init__(self, region_code: str = "SOUTH_TN_TNEB"):
         """
         Initialize inference service for a specific region.
         
@@ -568,7 +568,7 @@ class MLInferenceService:
 # Cache of inference services per region
 _inference_services: Dict[str, MLInferenceService] = {}
 
-def get_ml_service(region_code: str = "SWISS_GRID") -> MLInferenceService:
+def get_ml_service(region_code: str = "SOUTH_TN_TNEB") -> MLInferenceService:
     """
     Get or create ML inference service for a region.
     

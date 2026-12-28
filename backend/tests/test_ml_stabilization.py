@@ -60,8 +60,8 @@ class TestModelRegistryDiscovery(unittest.TestCase):
         mr.reset_model_registry()
 
     def test_extract_region_code_supports_joblib_and_bak(self):
-        self.assertEqual(mr.extract_region_code("xgboost_model.joblib"), "SWISS_GRID")
-        self.assertEqual(mr.extract_region_code("xgboost_model.joblib.bak"), "SWISS_GRID")
+        self.assertEqual(mr.extract_region_code("xgboost_model.joblib"), "SOUTH_TN_TNEB")
+        self.assertEqual(mr.extract_region_code("xgboost_model.joblib.bak"), "SOUTH_TN_TNEB")
         self.assertEqual(
             mr.extract_region_code("xgboost_model_SOUTH_TN_TNEB.joblib"),
             "SOUTH_TN_TNEB",

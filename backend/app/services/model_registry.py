@@ -38,7 +38,7 @@ MAX_CACHED_MODELS = 5
 EXPECTED_HORIZON = 96
 EXPECTED_N_FEATURES = 21
 REQUIRED_MARGIN_KEYS = ("q80", "q90", "q95")
-DEFAULT_MODEL_REGION = "SWISS_GRID"
+DEFAULT_MODEL_REGION = "SOUTH_TN_TNEB"
 
 # Supported artifact suffixes in priority order (.joblib preferred over .joblib.bak)
 SUPPORTED_MODEL_SUFFIXES = (".joblib", ".joblib.bak")
