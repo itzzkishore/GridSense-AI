@@ -139,7 +139,15 @@ export function CommandCenter() {
     }
   }
 
-  const apiStatusLabel = (backendHealth?.backend || "CHECKING").toUpperCase()
+  const isModelReady = Boolean(backendHealth?.health?.model_loaded || regions.length > 0)
+  const isApiOnline = backendHealth?.backend !== "unavailable"
+  const apiStatusLabel = !backendHealth
+    ? "CHECKING"
+    : !isApiOnline
+      ? "OFFLINE"
+      : isModelReady
+        ? "ONLINE"
+        : "DEGRADED"
 
   return (
     <div className="space-y-6 animate-fade-in p-1">
@@ -154,11 +162,13 @@ export function CommandCenter() {
               GRIDSENSE_AI //{" "}
               <span
                 className={cn(
-                  backendHealth?.backend === "healthy"
+                  apiStatusLabel === "ONLINE"
                     ? "text-(--grid-nominal)"
-                    : backendHealth?.backend === "degraded"
+                    : apiStatusLabel === "DEGRADED"
                       ? "text-(--accent-warning)"
-                      : "text-(--grid-critical)"
+                      : apiStatusLabel === "OFFLINE"
+                        ? "text-(--grid-critical)"
+                        : "text-(--text-muted)"
                 )}
               >
                 API_{apiStatusLabel}

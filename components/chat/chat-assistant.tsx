@@ -11,6 +11,20 @@ interface ChatMessage {
   content: string
 }
 
+function renderFormattedText(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g)
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-[#f0fdf4]">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    return <span key={i}>{part}</span>
+  })
+}
+
 export function ChatAssistant() {
   const [isOpen, setIsOpen] = useState(false)
   const [messages, setMessages] = useState<ChatMessage[]>([])
@@ -204,7 +218,7 @@ export function ChatAssistant() {
                       : "bg-[rgba(16,31,46,0.82)] border-[rgba(45,212,191,0.16)] text-[#e2e8f0]"
                   )}
                 >
-                  {msg.content}
+                  {renderFormattedText(msg.content)}
                 </div>
               </div>
             ))}
