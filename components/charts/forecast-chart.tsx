@@ -136,7 +136,7 @@ export function ForecastChart({
       <ResponsiveContainer width="100%" height={height}>
         <AreaChart
           data={chartData}
-          margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+          margin={{ top: 10, right: 28, left: 0, bottom: 0 }}
         >
           <defs>
             <linearGradient id="auroraLineStroke" x1="0" y1="0" x2="1" y2="0">
@@ -164,6 +164,8 @@ export function ForecastChart({
             tickLine={false}
             axisLine={{ stroke: "rgba(148, 163, 184, 0.1)" }}
             interval="preserveStartEnd"
+            minTickGap={24}
+            padding={{ left: 8, right: 16 }}
           />
           <YAxis
             tick={{ fontSize: 10, fill: "#64748b" }}
