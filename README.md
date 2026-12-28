@@ -7,7 +7,7 @@
 </p>
 
 <p>
-  <sub><em>Portfolio edition streamlined from my published final-year EEE capstone (<a href="https://github.com/itzzkishore/PowerCast-AI">PowerCast AI</a>) — zero mock tabs, zero simulated telemetry, single Tamil Nadu model, and Aurora Grid dark glassmorphism UI.</em></sub>
+  <sub><em>Portfolio edition streamlined from my published final-year EEE capstone (<a href="https://github.com/itzzkishore/PowerCast-AI">PowerCast AI</a>) — zero mock tabs, zero simulated telemetry, and a single Tamil Nadu model.</em></sub>
 </p>
 
 <p>
@@ -40,8 +40,8 @@
 
 <div align="center">
 
-<img src="assets/screenshots/01-overview.png" alt="GridSense AI Overview — Aurora Grid Theme" width="96%">
-<p><em><strong>Overview (Aurora Grid UI):</strong> Live FastAPI service health, single-region Tamil Nadu (<code>SOUTH_TN_TNEB</code>) XGBoost model registry, live <strong>OpenWeather</strong> telemetry (Chennai / Madurai / Coimbatore), 4-step pipeline overview, and honest Stage 3.1 ML benchmark table.</em></p>
+<img src="assets/screenshots/01-overview.png" alt="GridSense AI Overview Dashboard" width="96%">
+<p><em><strong>Overview:</strong> Live FastAPI service health, single-region Tamil Nadu (<code>SOUTH_TN_TNEB</code>) XGBoost model registry, live <strong>OpenWeather</strong> telemetry (Chennai / Madurai / Coimbatore), 4-step pipeline overview, and honest Stage 3.1 ML benchmark table.</em></p>
 
 </div>
 
@@ -83,7 +83,7 @@ flowchart LR
     classDef ml fill:#0B2545,stroke:#2DD4BF,stroke-width:2px,color:#F0FDF4
     classDef ext fill:#101F2E,stroke:#94A3B8,stroke-width:1.5px,color:#F0FDF4
 
-    UI["Next.js 15 Dashboard<br/>(Aurora Grid · Recharts)"]:::fe --> API["FastAPI Backend<br/>Validation &amp; Routing"]:::api
+    UI["Next.js 15 Dashboard<br/>(TypeScript + Recharts)"]:::fe --> API["FastAPI Backend<br/>Validation &amp; Routing"]:::api
     API --> FE["21-Feature Pipeline<br/>(672 × 15-min window)"]:::ml
     FE --> XGB["96 XGBoost Regressors<br/>+ Conformal Q10–Q90"]:::ml
     XGB --> API
@@ -161,9 +161,9 @@ Clearly labeled synthetic CSVs in `sample_test_data/` for quick UI & pipeline te
 ```text
 GridSense-AI/
 ├── app/                         # Next.js 15 App Router pages & API routes (/api/chat, /api/weather, /api/forecast)
-├── assets/screenshots/          # Aurora Grid README screenshots
+├── assets/screenshots/          # README UI screenshots
 ├── components/
-│   ├── charts/                  # Aurora gradient Recharts forecast waveform & tooltip
+│   ├── charts/                  # Recharts forecast waveform & tooltip
 │   ├── chat/                    # Floating Groq AI terminal drawer
 │   ├── dashboard/               # Overview & Upload & Predict views
 │   ├── data/                    # Upload feedback & data quality indicators
