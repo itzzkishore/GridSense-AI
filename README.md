@@ -19,8 +19,14 @@
   <img src="https://img.shields.io/badge/Groq_LLM-gpt--oss--120b-10B981?style=for-the-badge" alt="Groq LLM">
   <img src="https://img.shields.io/badge/Docker-Railway_%2B_Vercel-0C203A?style=for-the-badge&logo=docker&logoColor=22D3EE" alt="Docker">
 </p>
+<p>
+  <a href="https://gridsenseai-three.vercel.app">
+    <img src="https://img.shields.io/badge/Live_Demo-gridsenseai--three.vercel.app-10B981?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo">
+  </a>
+</p>
 
 <p>
+  <a href="https://gridsenseai-three.vercel.app"><strong>🚀 Live App</strong></a> •
   <a href="#application-screenshots">Screenshots</a> •
   <a href="#project-overview">Overview</a> •
   <a href="#system-architecture">Architecture</a> •
