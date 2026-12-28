@@ -39,6 +39,10 @@
 
 :root,
 .dark {
+  /* Fonts */
+  --font-plus-jakarta: "Plus Jakarta Sans";
+  --font-jetbrains-mono: "JetBrains Mono";
+
   /* Page Background & Glass Surfaces */
   --background: #060d14;
   --background-secondary: #08121c;
