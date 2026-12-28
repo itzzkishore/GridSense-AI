@@ -25,11 +25,11 @@ export const NeuCard = forwardRef<HTMLDivElement, NeuCardProps>(
       <div
         ref={ref}
         className={cn(
-          "glass-panel border border-(--border-default) rounded-none",
+          "glass-panel rounded-xl border border-[rgba(45,212,191,0.16)]",
           paddingClasses[padding],
-          hover && "hover:border-(--accent-primary) transition-colors duration-200",
-          variant === "inset" && "bg-(--surface-elevated)",
-          variant === "terminal" && "bg-(--background) border-dashed border-(--border-default)",
+          hover && "hover:border-[rgba(52,211,153,0.42)] transition-colors duration-200",
+          variant === "inset" && "bg-[rgba(16,31,46,0.78)]",
+          variant === "terminal" && "bg-[rgba(6,13,20,0.8)] border-dashed border-[rgba(45,212,191,0.28)]",
           className
         )}
         {...props}

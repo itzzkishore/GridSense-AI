@@ -32,25 +32,25 @@ interface ForecastChartProps {
   brushHeight?: number
 }
 
-// Custom tooltip with neumorphic styling
+// Custom tooltip with Aurora glass styling
 function CustomTooltip({ active, payload, label }: any) {
   if (!active || !payload || payload.length === 0) return null
 
   const data = payload[0]?.payload
 
   return (
-    <div className="neu-raised p-3 rounded-none bg-(--surface) min-w-[140px]">
-      <p className="text-[9px] font-black uppercase tracking-widest text-(--text-muted) mb-2">{label}</p>
+    <div className="p-3 rounded-lg bg-[rgba(11,22,33,0.88)] backdrop-blur-md border border-[rgba(45,212,191,0.28)] shadow-[0_8px_28px_rgba(2,8,16,0.55)] min-w-[155px]">
+      <p className="text-[9px] font-black uppercase tracking-widest text-(--text-secondary) mb-2">{label}</p>
       <div className="space-y-1">
         <div className="flex justify-between gap-4">
           <span className="text-[9px] font-black uppercase tracking-widest text-(--text-secondary)">Forecast</span>
-          <span className="text-[10px] font-black uppercase tracking-widest text-(--text-primary)">
+          <span className="text-[10px] font-black data-mono text-[#22d3ee]">
             {(data.output_mw ?? data.value ?? data.q50 ?? 0).toFixed(0)} MW
           </span>
         </div>
         <div className="flex justify-between gap-4">
           <span className="text-[9px] font-black uppercase tracking-widest text-(--text-muted)">Q10-Q90</span>
-          <span className="text-[9px] font-black uppercase tracking-widest text-(--text-muted)">
+          <span className="text-[9px] font-black data-mono text-[#10b981]">
             {(data.q10 ?? 0).toFixed(0)} - {(data.q90 ?? 0).toFixed(0)}
           </span>
         </div>
@@ -139,29 +139,34 @@ export function ForecastChart({
           margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
         >
           <defs>
-            <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor={color} stopOpacity={0.3} />
-              <stop offset="95%" stopColor={color} stopOpacity={0} />
+            <linearGradient id="auroraLineStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#22d3ee" />
+              <stop offset="100%" stopColor="#10b981" />
             </linearGradient>
-            <linearGradient id="colorConfidence" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor={color} stopOpacity={0.15} />
-              <stop offset="95%" stopColor={color} stopOpacity={0.05} />
+            <linearGradient id="auroraBandFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgba(16, 185, 129, 0.16)" />
+              <stop offset="100%" stopColor="rgba(6, 182, 212, 0.03)" />
+            </linearGradient>
+            <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#22d3ee" stopOpacity={0.22} />
+              <stop offset="65%" stopColor="#10b981" stopOpacity={0.08} />
+              <stop offset="100%" stopColor="#060d14" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid
             strokeDasharray="3 3"
-            stroke="var(--chart-grid)"
+            stroke="rgba(148, 163, 184, 0.1)"
             vertical={false}
           />
           <XAxis
             dataKey="time"
-            tick={{ fontSize: 11, fill: "var(--chart-axis)" }}
+            tick={{ fontSize: 10, fill: "#64748b" }}
             tickLine={false}
-            axisLine={{ stroke: "var(--chart-grid)" }}
+            axisLine={{ stroke: "rgba(148, 163, 184, 0.1)" }}
             interval="preserveStartEnd"
           />
           <YAxis
-            tick={{ fontSize: 11, fill: "var(--chart-axis)" }}
+            tick={{ fontSize: 10, fill: "#64748b" }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(value) => `${value}`}
@@ -175,8 +180,8 @@ export function ForecastChart({
               type="monotone"
               dataKey="q90"
               stroke="none"
-              fill={color}
-              fillOpacity={0.1}
+              fill="url(#auroraBandFill)"
+              fillOpacity={1}
               name="Q90"
             />
           )}
@@ -195,16 +200,16 @@ export function ForecastChart({
           <Area
             type="monotone"
             dataKey="value"
-            stroke={color}
-            strokeWidth={2}
+            stroke="url(#auroraLineStroke)"
+            strokeWidth={2.5}
             fill="url(#colorValue)"
             fillOpacity={1}
             name="Forecast"
             dot={false}
             activeDot={{
               r: 6,
-              fill: color,
-              stroke: "var(--surface)",
+              fill: "#22d3ee",
+              stroke: "#041218",
               strokeWidth: 2,
             }}
           />

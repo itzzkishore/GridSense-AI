@@ -23,31 +23,27 @@ const sizeClasses: Record<NeuButtonSize, string> = {
 
 const variantClasses: Record<NeuButtonVariant, string> = {
   primary: `
-    bg-(--accent-primary) text-(--background)
-    border border-(--accent-primary)
-    shadow-[0_0_15px_var(--accent-primary)]/20
-    hover:shadow-[0_0_25px_var(--accent-primary)]/40
+    aurora-cta font-black
   `,
   secondary: `
-    bg-transparent text-(--text-primary)
-    border border-(--border-default)
-    hover:border-(--accent-primary) hover:text-(--accent-primary)
-    hover:shadow-[inset_0_0_15px_var(--accent-primary)]/10
+    bg-[rgba(16,31,46,0.78)] text-(--text-primary)
+    border border-[rgba(45,212,191,0.16)]
+    hover:border-[rgba(52,211,153,0.42)] hover:text-[#22d3ee]
   `,
   ghost: `
-    bg-transparent text-(--text-muted)
+    bg-transparent text-(--text-secondary)
     border border-transparent
-    hover:text-(--text-primary) hover:border-(--border-default)
+    hover:text-(--text-primary) hover:border-[rgba(45,212,191,0.16)]
   `,
   danger: `
-    bg-transparent text-(--grid-critical)
-    border border-(--grid-critical)
-    hover:bg-(--grid-critical)/10 hover:shadow-[0_0_20px_var(--grid-critical)]/20
+    bg-[rgba(248,113,113,0.12)] text-(--grid-critical)
+    border border-[rgba(248,113,113,0.35)]
+    hover:bg-[rgba(248,113,113,0.2)]
   `,
   terminal: `
-    bg-(--background) text-(--accent-primary)
-    border border-dashed border-(--accent-primary)/50
-    hover:border-(--accent-primary) hover:bg-(--accent-primary)/10
+    bg-[rgba(11,22,33,0.72)] text-[#22d3ee]
+    border border-dashed border-[rgba(45,212,191,0.35)]
+    hover:border-[rgba(52,211,153,0.5)] hover:bg-[rgba(16,185,129,0.08)]
   `
 }
 
@@ -70,8 +66,8 @@ export const NeuButton = forwardRef<HTMLButtonElement, NeuButtonProps>(
         className={cn(
           "inline-flex items-center justify-center font-black transition-all duration-200",
           "focus:outline-none focus:border-(--accent-primary)",
-          "disabled:opacity-30 disabled:cursor-not-allowed disabled:pointer-events-none",
-          "rounded-none", // Strict industrial sharp corners
+          "disabled:opacity-35 disabled:cursor-not-allowed disabled:pointer-events-none",
+          "rounded-lg",
           sizeClasses[size],
           variantClasses[variant],
           className

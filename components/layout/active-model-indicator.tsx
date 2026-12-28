@@ -38,8 +38,8 @@ const STATUS_CONFIG: Record<ModelStatus, {
     },
     'loaded': {
         icon: ShieldCheck,
-        color: 'text-(--grid-nominal)',
-        bgColor: 'bg-(--grid-nominal)/10',
+        color: 'text-[#10b981]',
+        bgColor: 'bg-[rgba(16,185,129,0.12)] border-[rgba(16,185,129,0.35)]',
     },
     'not_found': {
         icon: Sparkles,
@@ -119,18 +119,20 @@ export function ActiveModelIndicator({ className, compact = false }: ActiveModel
             return `NEW NODE: ${activeRegion.name.toUpperCase()}`
         }
 
-        // Model loaded
-        const lastTrained = formatLastTrained(activeRegion.lastTrained)
+        // Model loaded / available
+        const lastTrained = activeRegion.lastTrained
+            ? formatLastTrained(activeRegion.lastTrained).toUpperCase()
+            : "READY"
         if (compact) {
             return activeRegion.name.toUpperCase()
         }
-        return `NODE: ${activeRegion.name.toUpperCase()} [${lastTrained.toUpperCase()}]`
+        return `NODE: ${activeRegion.name.toUpperCase()} [${lastTrained}]`
     }, [activeRegion, modelStatus, compact])
 
     return (
         <div
             className={cn(
-                "flex items-center gap-2 px-3 py-1 border border-(--border-default) transition-all whitespace-nowrap shrink-0",
+                "flex items-center gap-2 px-3 py-1 rounded-lg border border-[rgba(45,212,191,0.16)] transition-all whitespace-nowrap shrink-0",
                 config.bgColor,
                 className
             )}

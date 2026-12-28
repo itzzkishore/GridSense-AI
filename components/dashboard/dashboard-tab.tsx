@@ -10,6 +10,7 @@ import {
   X,
   AlertCircle,
   AlertTriangle,
+  Info,
   RefreshCw,
   Database,
   Cpu,
@@ -157,7 +158,11 @@ export function DashboardTab({ onNavigateToForecasts }: DashboardTabProps) {
 
     const validation = validateCSV(result, "solar")
     setValidationErrors(validation.errors)
-    setValidationWarnings(validation.warnings)
+    // Suppress noisy warnings for optional weather columns not required by the regional load model
+    const filteredWarnings = validation.warnings.filter(
+      (w) => !/^optional column\b/i.test(w.trim())
+    )
+    setValidationWarnings(filteredWarnings)
     setMeetsMinHistory(validation.meetsMinHistory)
 
     // Detect region_code from CSV if present — reject mixed regions cleanly
@@ -350,6 +355,13 @@ export function DashboardTab({ onNavigateToForecasts }: DashboardTabProps) {
   }
 
   const summary = parseResult ? getDataSummary(parseResult.data) : null
+  const missingOptionalFeatures = useMemo(() => {
+    if (!parseResult || parseResult.columns.length === 0) return []
+    const cols = new Set(parseResult.columns.map((c) => c.trim().toLowerCase()))
+    return ["temperature", "humidity", "cloud_cover", "wind_speed", "irradiance"].filter(
+      (f) => !cols.has(f)
+    )
+  }, [parseResult])
   const isReadyToPredict = Boolean(
     file && parseResult && validationErrors.length === 0 && meetsMinHistory
   )
@@ -436,7 +448,7 @@ export function DashboardTab({ onNavigateToForecasts }: DashboardTabProps) {
                 name="gridRegion"
                 value={selectedRegion}
                 onChange={(e) => setSelectedRegion(e.target.value)}
-                className="w-full px-3 py-2.5 bg-(--surface-elevated) border border-(--border-default) rounded-none text-[10px] font-black uppercase tracking-widest text-(--text-primary) focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-lg bg-[rgba(16,31,46,0.78)] border border-[rgba(45,212,191,0.16)] text-[10px] font-black uppercase tracking-widest text-(--text-primary) focus:outline-none focus:border-[rgba(52,211,153,0.42)]"
               >
                 {regionOptions.map((code) => {
                   const found = availableRegions.find((r) => r.region_code === code)
@@ -464,15 +476,18 @@ export function DashboardTab({ onNavigateToForecasts }: DashboardTabProps) {
                 value={datasetLabel}
                 onChange={(e) => setDatasetLabel(e.target.value)}
                 placeholder="Auto-filled from CSV filename"
-                className="w-full px-3 py-2.5 bg-(--surface-elevated) border border-(--border-default) rounded-none text-[10px] font-black uppercase tracking-widest text-(--text-primary) placeholder:text-(--text-subtle) focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-lg bg-[rgba(16,31,46,0.78)] border border-[rgba(45,212,191,0.16)] text-[10px] font-black uppercase tracking-widest text-(--text-primary) placeholder:text-(--text-subtle) focus:outline-none focus:border-[rgba(52,211,153,0.42)]"
               />
             </div>
 
-            <div className="p-3 border border-(--border-default) bg-(--surface-elevated) space-y-1.5 text-[9px] text-(--text-muted)">
+            <div className="p-3 border border-(--border-default) bg-(--surface-elevated) space-y-1.5 text-[9px] text-(--text-muted) rounded-lg">
               <p className="font-black uppercase tracking-widest text-(--text-primary)">
                 Expected CSV Schema
               </p>
-              <p className="font-mono">timestamp,output_mw[,region_code]</p>
+              <p className="font-mono text-(--text-secondary)">timestamp, output_mw</p>
+              <p className="text-[9px] text-(--text-muted)">
+                Optional column: <span className="font-mono">region_code</span>
+              </p>
               <p>
                 Minimum <span className="text-(--text-primary) font-bold">{MIN_XGBOOST_HISTORY_SAMPLES}</span>{" "}
                 consecutive 15-minute observations (7 days). Invalid or short files are explicitly rejected with HTTP 400.
@@ -501,10 +516,10 @@ export function DashboardTab({ onNavigateToForecasts }: DashboardTabProps) {
                 onDragOver={handleDrag}
                 onDrop={handleDrop}
                 className={cn(
-                  "relative border-2 border-dashed rounded-none p-8 text-center transition-all cursor-pointer",
+                  "relative border-2 border-dashed rounded-xl p-8 text-center transition-all cursor-pointer bg-[rgba(16,31,46,0.45)]",
                   isDragging
-                    ? "border-(--accent-primary) bg-(--accent-primary)/5"
-                    : "border-(--border-default)"
+                    ? "border-[#22d3ee] bg-[rgba(6,182,212,0.10)]"
+                    : "border-[rgba(45,212,191,0.22)] hover:border-[rgba(52,211,153,0.42)]"
                 )}
               >
                 <input
@@ -563,7 +578,7 @@ export function DashboardTab({ onNavigateToForecasts }: DashboardTabProps) {
               )}
 
               {validationWarnings.length > 0 && validationErrors.length === 0 && (
-                <div className="mt-3 p-2.5 border border-(--accent-warning)/50 bg-(--accent-warning)/10 text-[9px] font-black uppercase tracking-widest space-y-1">
+                <div className="mt-3 p-2.5 rounded-lg border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.12)] text-[9px] font-black uppercase tracking-widest space-y-1 text-[#f59e0b]">
                   {validationWarnings.slice(0, 3).map((w, i) => (
                     <div key={i} className="flex items-start gap-1.5">
                       <AlertTriangle className="w-3 h-3 text-(--accent-warning) shrink-0 mt-0.5" />
@@ -574,11 +589,33 @@ export function DashboardTab({ onNavigateToForecasts }: DashboardTabProps) {
               )}
 
               {summary && summary.rowCount > 0 && validationErrors.length === 0 && (
-                <div className="mt-3 p-3 border border-(--border-default) bg-(--surface-elevated) text-[9px] font-black uppercase tracking-widest text-(--text-muted) grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="mt-3 p-3 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.78)] text-[9px] font-black uppercase tracking-widest text-(--text-muted) grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <span>Rows: <strong className="text-(--text-primary)">{summary.rowCount.toLocaleString()}</strong></span>
                   <span>Avg: <strong className="text-(--text-primary)">{summary.avgOutput.toFixed(0)} MW</strong></span>
                   <span>Min: <strong className="text-(--text-primary)">{summary.minOutput.toFixed(0)} MW</strong></span>
                   <span>Max: <strong className="text-(--text-primary)">{summary.maxOutput.toFixed(0)} MW</strong></span>
+                </div>
+              )}
+
+              {parseResult && validationErrors.length === 0 && missingOptionalFeatures.length > 0 && (
+                <div className="mt-3 p-3 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(6,182,212,0.06)] space-y-2">
+                  <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-[#22d3ee]">
+                    <Info className="w-3.5 h-3.5 shrink-0" />
+                    <span>Optional Features — Suggestion (Not Required)</span>
+                  </div>
+                  <p className="text-[10px] text-(--text-secondary) leading-relaxed">
+                    Your CSV is ready as-is. Optionally include these columns for richer weather-aware analysis:
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {missingOptionalFeatures.map((col) => (
+                      <span
+                        key={col}
+                        className="px-2 py-0.5 rounded-md border border-[rgba(45,212,191,0.22)] bg-[rgba(11,22,33,0.72)] text-[9px] font-mono text-(--text-secondary)"
+                      >
+                        {col}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

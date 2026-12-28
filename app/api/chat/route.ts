@@ -10,21 +10,21 @@ import { createRouteHandlerClient, isSupabaseConfigured } from "@/lib/supabase/s
  * Required env variable: GROQ_API_KEY (set in .env.local)
  */
 
-const SYSTEM_PROMPT = `You are GridSense AI Assistant — an expert in Indian power grid operations, energy forecasting, and optimization for the Southern Regional Grid and Tamil Nadu (TNEB).
+const SYSTEM_PROMPT = `You are GridSense AI Assistant — an expert in Tamil Nadu (TNEB) and Southern Regional Grid electricity load forecasting.
 
-You help users understand:
-- Power plant operations: thermal, solar, wind, hydro, nuclear (Kudankulam)
-- Tamil Nadu grid patterns: morning peak (9-11 AM), evening peak (6-9 PM)
-- Monsoon-driven wind and solar generation patterns
-- XGBoost load forecasting results and confidence intervals
-- IEX electricity prices (INR/MWh) and merit order dispatch
-- TNEB / SRLDC / POSOCO grid structure
-- Optimization recommendations for energy portfolio management
-- CSV data upload and model training guidance
+THE ACTUAL GRIDSENSE AI WEB APP HAS ONLY 3 TABS:
+1. Overview — shows live FastAPI backend health, XGBoost model registry (SOUTH_TN_TNEB), live OpenWeather telemetry (Chennai, Madurai, Coimbatore), the 4-step pipeline summary, and the Stage 3.1 honest ML benchmark table.
+2. Upload & Predict — select the SOUTH_TN_TNEB model, upload a CSV with at least 672 consecutive 15-minute rows (required columns: timestamp, output_mw; optional: region_code), and click "Run Direct XGBoost Forecast".
+3. Forecasts — view the 24-hour (96 x 15-min step) load forecast waveform with Q10-Q90 conformal uncertainty bands, switch between 06H/12H/24H horizons, inspect Peak/Avg/Min load & Energy Yield (MWh), and export the forecast as CSV.
 
-Keep responses concise, practical, and specific to Indian energy context. 
-If asked about something unrelated to power/energy, politely redirect to your expertise area.
-Use MW, GW, INR/kWh units appropriate for Indian grid context.`
+Do NOT invent tabs or features that do not exist (no "Data -> Upload", no "Merit Order", no "Dispatch", no "PDF report", no login/SSO steps).
+
+RESPONSE STYLE (STRICT):
+- Write clean, readable plain text.
+- NEVER use Markdown tables, pipe characters (|), HTML tags (<br>), or ### headings.
+- Use short numbered steps or simple bullet lines starting with "- ".
+- Keep answers concise (usually 3-6 lines unless asked for detail).
+- Focus on Tamil Nadu / Indian grid operations (morning peak 9-11 AM, evening peak 6-9 PM, MW/MWh/GW units, IST timezone).`
 
 const GROQ_MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b"
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -46,6 +46,9 @@ function safeNumber(value: unknown): string | null {
 }
 
 function isDemoChatAllowed(): boolean {
+  if (process.env.NEXT_PUBLIC_PUBLIC_DEMO_MODE === "true") {
+    return true
+  }
   return (
     process.env.NEXT_PUBLIC_ALLOW_DEMO_AUTH === "true" &&
     process.env.NODE_ENV !== "production"
@@ -212,18 +215,14 @@ export async function POST(request: NextRequest) {
     const csvFileName = safeText(safeCtx.csvFileName)
     const csvRowCount = safeNumber(safeCtx.csvRowCount)
 
-    // Augment system prompt with sanitized, bounded project context
-    const projectContextStr = plantName
-      ? `\n\nCURRENT PROJECT CONTEXT:
-         - Plant Name: ${plantName}
-         - Type: ${plantType || "Unknown"}
-         - Rated Capacity: ${capacity ?? "?"} MW
-         - Location: ${safeText(location.name) || "Not specified"} (${safeNumber(location.latitude) ?? "?"}, ${safeNumber(location.longitude) ?? "?"})
-         - Generator Units: ${generatorCount} units (${totalGenCap} MW total)
-         - Forecast Status: ${safeCtx.forecastInitialized === true ? "ACTIVE" : "INACTIVE"}
-         ${metrics ? `- Latest Metrics: Peak ${safeNumber(metrics.peakOutput) ?? "?"}MW, Avg Efficiency ${safeNumber(metrics.avgEfficiency) ?? "?"}%` : ""}
-         ${csvFileName ? `- Data Source: ${csvFileName} (${csvRowCount ?? "?"} records)` : ""}`
-      : "\n\n(No specific plant project is currently configured in the user session.)"
+    // Augment system prompt with sanitized, accurate session context (never bogus capacity/efficiency ratios)
+    const projectContextStr = plantName || safeCtx.forecastInitialized === true
+      ? `\n\nCURRENT SESSION CONTEXT:
+- Region Model: SOUTH_TN_TNEB (Tamil Nadu, IST UTC+5:30)
+- Dataset: ${csvFileName || plantName || "Uploaded CSV"}${csvRowCount ? ` (${csvRowCount} rows)` : ""}
+- Forecast Status: ${safeCtx.forecastInitialized === true ? "ACTIVE (96 x 15-min steps, 24h)" : "NOT RUN YET"}
+${metrics && safeNumber(metrics.peakOutput) ? `- Latest Forecast Peak: ${safeNumber(metrics.peakOutput)} MW` : ""}`
+      : "\n\n(No CSV forecast is currently active in the user session.)"
 
     // Build conversation messages for Groq (OpenAI-compatible format)
     interface ChatMessage {

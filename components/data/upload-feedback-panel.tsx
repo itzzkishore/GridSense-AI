@@ -43,10 +43,10 @@ export function UploadFeedbackPanel({ className }: UploadFeedbackPanelProps) {
 
     return (
         <div className={cn(
-            "p-4 rounded-none border transition-all animate-fade-in",
+            "p-4 rounded-xl border backdrop-blur-md transition-all animate-fade-in",
             isNewRegion
-                ? "bg-(--accent-primary)/5 border-(--accent-primary)/20"
-                : "bg-(--accent-success)/5 border-(--accent-success)/20",
+                ? "bg-[rgba(6,182,212,0.08)] border-[rgba(45,212,191,0.28)]"
+                : "bg-[rgba(16,185,129,0.10)] border-[rgba(16,185,129,0.32)]",
             className
         )}>
             {/* Header message */}

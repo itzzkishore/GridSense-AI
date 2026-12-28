@@ -126,37 +126,38 @@ export function ChatAssistant() {
       {/* Floating Chat Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={isOpen ? "Close AI chat" : "Open AI chat"}
         className={cn(
-          "fixed bottom-8 right-8 z-50 w-14 h-14 flex items-center justify-center transition-all",
-          "border-2 border-(--accent-primary) bg-(--background) shadow-[0_0_20px_rgba(0,229,255,0.2)]",
-          "hover:shadow-[0_0_30px_rgba(0,229,255,0.4)] hover:scale-105 active:scale-95",
-          isOpen && "rotate-180 border-(--grid-critical) shadow-[0_0_20px_rgba(255,68,68,0.2)]"
+          "fixed bottom-8 right-8 z-50 w-14 h-14 rounded-xl flex items-center justify-center transition-all backdrop-blur-md",
+          "border border-[rgba(52,211,153,0.48)] bg-[rgba(11,22,33,0.84)] shadow-[0_0_24px_rgba(16,185,129,0.28),0_0_12px_rgba(34,211,238,0.16)]",
+          "hover:border-[#22d3ee] hover:shadow-[0_0_32px_rgba(16,185,129,0.45),0_0_16px_rgba(34,211,238,0.3)] hover:scale-105 active:scale-95",
+          isOpen && "rotate-180 border-[rgba(248,113,113,0.55)] shadow-[0_0_20px_rgba(248,113,113,0.25)]"
         )}
       >
         {isOpen ? (
           <X className="w-6 h-6 text-(--grid-critical)" />
         ) : (
-          <Terminal className="w-6 h-6 text-(--accent-primary)" />
+          <Terminal className="w-6 h-6 text-[#22d3ee]" />
         )}
         
-        {/* Decorative corner accents for industrial look */}
+        {/* Subtle teal/emerald corner accents */}
         {!isOpen && (
            <div className="absolute inset-0 pointer-events-none">
-              <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-(--accent-primary)" />
-              <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-(--accent-primary)" />
-              <div className="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-(--accent-primary)" />
-              <div className="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-(--accent-primary)" />
+              <div className="absolute top-1 left-1 w-2 h-2 border-t-2 border-l-2 border-[#22d3ee]/80 rounded-tl-sm" />
+              <div className="absolute top-1 right-1 w-2 h-2 border-t-2 border-r-2 border-[#10b981]/80 rounded-tr-sm" />
+              <div className="absolute bottom-1 left-1 w-2 h-2 border-b-2 border-l-2 border-[#10b981]/80 rounded-bl-sm" />
+              <div className="absolute bottom-1 right-1 w-2 h-2 border-b-2 border-r-2 border-[#22d3ee]/80 rounded-br-sm" />
            </div>
         )}
       </button>
 
       {/* Chat Panel */}
       {isOpen && (
-        <div className="fixed bottom-28 right-8 z-50 w-[400px] flex flex-col glass-panel border border-(--border-default) shadow-2xl animate-scale-in overflow-hidden">
+        <div className="fixed bottom-28 right-8 z-50 w-[400px] max-w-[calc(100vw-2rem)] flex flex-col rounded-xl glass-panel border border-[rgba(45,212,191,0.24)] shadow-[0_16px_48px_rgba(2,8,16,0.7)] animate-scale-in overflow-hidden">
           {/* Header */}
-          <div className="flex items-center gap-3 p-5 border-b border-(--border-default) bg-(--surface-elevated)">
-            <div className="w-10 h-10 border border-(--accent-primary) flex items-center justify-center shrink-0">
-              <Cpu className="w-5 h-5 text-(--accent-primary)" />
+          <div className="flex items-center gap-3 p-5 border-b border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.82)]">
+            <div className="w-10 h-10 rounded-lg border border-[rgba(45,212,191,0.35)] bg-[rgba(6,182,212,0.10)] flex items-center justify-center shrink-0">
+              <Cpu className="w-5 h-5 text-[#22d3ee]" />
             </div>
             <div className="flex-1">
               <h3 className="text-[9px] font-black uppercase tracking-widest text-(--text-primary)">INTEL_CORE_INTERFACE</h3>
@@ -197,13 +198,13 @@ export function ChatAssistant() {
                 </div>
                 <div
                   className={cn(
-                    "max-w-[85%] p-4 text-[9px] font-black uppercase tracking-widest font-medium border transition-all",
+                    "max-w-[90%] px-3.5 py-2.5 rounded-xl text-[12px] leading-relaxed border transition-all whitespace-pre-wrap break-words",
                     msg.role === "user"
-                      ? "bg-(--accent-primary)/10 border-(--accent-primary)/30 text-(--text-primary)"
-                      : "bg-(--surface-elevated) border-(--border-default) text-(--text-primary)"
+                      ? "bg-[rgba(6,182,212,0.12)] border-[rgba(45,212,191,0.32)] text-(--text-primary)"
+                      : "bg-[rgba(16,31,46,0.82)] border-[rgba(45,212,191,0.16)] text-[#e2e8f0]"
                   )}
                 >
-                  <p className="leading-relaxed">{msg.content}</p>
+                  {msg.content}
                 </div>
               </div>
             ))}
@@ -231,26 +232,29 @@ export function ChatAssistant() {
           </div>
 
           {/* Input Area */}
-          <div className="p-4 border-t border-(--border-default) bg-(--surface-elevated)">
+          <div className="p-4 border-t border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.82)]">
             <div className="flex items-center gap-3">
               <input
                 ref={inputRef}
+                id="chat-command-input"
+                name="chatCommand"
                 type="text"
+                aria-label="AI chat message input"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder={apiConfigured === false ? "ENGINE_LOCKED" : "INPUT_COMMAND..."}
                 disabled={apiConfigured === false || isLoading}
-                className="flex-1 bg-(--background) border border-(--border-default) px-4 py-3 text-[9px] font-black uppercase tracking-widest text-(--text-primary) placeholder:text-(--text-muted) outline-none focus:border-(--accent-primary) disabled:opacity-30 transition-all"
+                className="flex-1 rounded-lg bg-[rgba(6,13,20,0.75)] border border-[rgba(45,212,191,0.16)] px-4 py-3 text-[9px] font-black uppercase tracking-widest text-(--text-primary) placeholder:text-(--text-muted) outline-none focus:border-[rgba(52,211,153,0.42)] disabled:opacity-30 transition-all"
               />
               <button
                 onClick={sendMessage}
                 disabled={!input.trim() || isLoading || apiConfigured === false}
                 className={cn(
-                  "w-12 h-12 flex items-center justify-center transition-all border shrink-0",
+                  "w-12 h-12 rounded-lg flex items-center justify-center transition-all border shrink-0",
                   input.trim() && !isLoading && apiConfigured !== false
-                    ? "border-(--accent-primary) text-(--accent-primary) hover:bg-(--accent-primary)/10"
-                    : "border-(--border-default) text-(--text-muted)"
+                    ? "aurora-cta"
+                    : "border-[rgba(45,212,191,0.16)] text-(--text-muted)"
                 )}
               >
                 <Send className="w-5 h-5" />

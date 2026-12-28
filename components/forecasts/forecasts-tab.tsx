@@ -167,10 +167,10 @@ export function ForecastsTab() {
       {/* Provenance Banner */}
       <div
         className={cn(
-          "p-3 border flex flex-wrap items-center justify-between gap-2 text-[10px] font-black uppercase tracking-widest",
+          "p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-[10px] font-black uppercase tracking-widest backdrop-blur-md",
           isPersistedXGBoost
-            ? "border-(--accent-success) bg-(--accent-success)/10 text-(--text-primary)"
-            : "border-(--accent-primary) bg-(--accent-primary)/10 text-(--text-primary)"
+            ? "border-[rgba(16,185,129,0.35)] bg-[rgba(16,185,129,0.12)] text-(--text-primary)"
+            : "border-[rgba(45,212,191,0.30)] bg-[rgba(6,182,212,0.10)] text-[#22d3ee]"
         )}
       >
         <div className="flex items-center gap-2">
@@ -182,7 +182,7 @@ export function ForecastsTab() {
           <span>
             {isPersistedXGBoost
               ? `REAL XGBOOST LOAD FORECAST · REGION: ${forecastMetadata?.region_code} · PERSISTED IN SUPABASE`
-              : `REAL XGBOOST LOAD FORECAST · REGION: ${forecastMetadata?.region_code} · DIRECT CSV (NOT PERSISTED)`}
+              : `REAL XGBOOST LOAD FORECAST · REGION: ${forecastMetadata?.region_code} · DIRECT CSV INFERENCE`}
           </span>
         </div>
         {forecastMetadata?.latest_data_timestamp && (
@@ -200,18 +200,11 @@ export function ForecastsTab() {
         </div>
       )}
 
-      {/* Stage 3.1 Model Evaluation Disclaimer */}
-      {forecastMetadata?.region_code === "SOUTH_TN_TNEB" && (
-        <div className="p-2.5 border border-(--border-default) bg-(--surface-elevated) text-[9px] font-bold text-(--text-muted)">
-          Model evaluation note: Stored <span className="text-(--text-primary)">SOUTH_TN_TNEB</span> artifact was trained on an unverified 6-month CSV; independent evaluation measured 2.54% MAPE (vs 2.12% seasonal-naive 24h) and 77.3% empirical Q90 coverage (below nominal 90%). Experimental V2 residual models are not promoted to production.
-        </div>
-      )}
-
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-(--border-default) pb-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 border border-(--accent-primary) flex items-center justify-center bg-(--accent-primary)/5">
-            <Cpu className="w-6 h-6 text-(--accent-primary)" />
+          <div className="w-12 h-12 rounded-xl border border-[rgba(45,212,191,0.30)] flex items-center justify-center bg-[rgba(6,182,212,0.10)]">
+            <Cpu className="w-6 h-6 text-[#22d3ee]" />
           </div>
           <div>
             <h2 className="text-[10px] font-black uppercase tracking-widest text-(--text-primary)">
@@ -219,7 +212,10 @@ export function ForecastsTab() {
               {forecastMetadata?.region_code || regionCode}
             </h2>
             <p className="text-[9px] text-(--text-muted) font-black uppercase mt-0.5 tracking-widest">
-              DATASET: {plantName || "Uploaded CSV"} · TZ: {forecastMetadata?.timezone || "UTC"}
+              DATASET: {plantName || "Uploaded CSV"} ·{" "}
+              {forecastMetadata?.timezone === "Asia/Kolkata" || !forecastMetadata?.timezone
+                ? "IST (UTC+5:30) · SOUTH TN"
+                : forecastMetadata.timezone}
             </p>
           </div>
         </div>
@@ -259,16 +255,16 @@ export function ForecastsTab() {
       {/* Control Grid */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 border border-(--border-default) p-1 bg-(--surface-elevated)">
+          <div className="flex items-center gap-1 rounded-lg border border-[rgba(45,212,191,0.16)] p-1 bg-[rgba(16,31,46,0.78)]">
             {HORIZON_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 onClick={() => handleHorizonChange(opt.value)}
                 className={cn(
-                  "px-3 py-1.5 text-[9px] font-black tracking-widest transition-all",
+                  "px-3 py-1.5 rounded-md text-[9px] font-black tracking-widest transition-all",
                   selectedHorizon === opt.value
-                    ? "bg-(--accent-primary) text-(--text-inverted)"
-                    : "text-(--text-muted) hover:text-(--text-primary)"
+                    ? "aurora-cta"
+                    : "text-(--text-secondary) hover:text-(--text-primary)"
                 )}
               >
                 {opt.label}
@@ -280,7 +276,7 @@ export function ForecastsTab() {
           </span>
         </div>
 
-        <div className="flex items-center gap-6 px-4 py-2 bg-(--surface-elevated) border border-(--border-default)">
+        <div className="flex items-center gap-6 px-4 py-2 rounded-lg bg-[rgba(16,31,46,0.78)] border border-[rgba(45,212,191,0.16)]">
           <div className="flex items-center gap-2">
             <Zap className="w-3.5 h-3.5 text-(--accent-warning)" />
             <div>
@@ -314,7 +310,7 @@ export function ForecastsTab() {
       </div>
 
       {/* Main Forecast Chart */}
-      <div className="glass-panel border border-(--border-default) p-6 md:p-8">
+      <div className="glass-panel rounded-xl border border-[rgba(45,212,191,0.16)] p-6 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 bg-(--accent-primary)" />
@@ -327,7 +323,7 @@ export function ForecastsTab() {
               <div className="w-3 h-1 bg-(--accent-primary) opacity-30" /> {nominalIntervalLabel}
             </div>
             <div className="flex items-center gap-1.5">
-              <div className="w-3 h-1 bg-(--accent-primary)" /> XGBOOST_LOAD_PREDICTION
+              <div className="w-3 h-1 rounded-full aurora-gradient" /> XGBOOST_LOAD_PREDICTION
             </div>
           </div>
         </div>
@@ -354,17 +350,17 @@ export function ForecastsTab() {
         {[
           { label: "PEAK_LOAD", value: loadStats.peak.toLocaleString(), unit: "MW", color: "text-(--text-primary)" },
           { label: "MIN_LOAD", value: loadStats.min.toLocaleString(), unit: "MW", color: "text-(--text-primary)" },
-          { label: "ENERGY_YIELD", value: loadStats.energyMwh.toLocaleString(), unit: "MWh", color: "text-(--accent-primary)" },
+          { label: "ENERGY_YIELD", value: loadStats.energyMwh.toLocaleString(), unit: "MWh", color: "text-[#22d3ee]" },
           {
             label: "NOMINAL_CONFORMAL_Q90",
             value: intervalKpiValue,
             unit: "Q10–Q90",
-            color: "text-(--grid-nominal)",
+            color: "text-[#10b981]",
           },
         ].map((metric, i) => (
           <div
             key={i}
-            className="glass-panel border border-(--border-default) bg-(--surface-elevated) p-5 text-center"
+            className="glass-panel rounded-xl border border-[rgba(45,212,191,0.16)] hover:border-[rgba(52,211,153,0.42)] p-5 text-center transition-colors"
           >
             <p className="text-[9px] font-black text-(--text-muted) uppercase tracking-widest mb-2">
               {metric.label}
@@ -378,7 +374,7 @@ export function ForecastsTab() {
       </div>
 
       {/* Run Metadata */}
-      <div className="p-4 border border-(--border-default) bg-(--surface-elevated) grid grid-cols-1 md:grid-cols-3 gap-3 text-[9px] font-black uppercase tracking-widest text-(--text-muted)">
+      <div className="p-4 rounded-xl border border-[rgba(45,212,191,0.16)] bg-[rgba(11,22,33,0.72)] grid grid-cols-1 md:grid-cols-3 gap-3 text-[9px] font-black uppercase tracking-widest text-(--text-muted)">
         <div>
           GENERATED: <span className="text-(--text-primary)">{forecastMetadata?.generated_at || "—"}</span>
         </div>

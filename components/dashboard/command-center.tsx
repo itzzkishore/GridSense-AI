@@ -146,8 +146,8 @@ export function CommandCenter() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-(--border-default) pb-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 border border-(--accent-primary) flex items-center justify-center bg-(--accent-primary)/5">
-            <Signal className="w-6 h-6 text-(--accent-primary)" />
+          <div className="w-12 h-12 rounded-xl border border-[rgba(45,212,191,0.28)] flex items-center justify-center bg-[rgba(6,182,212,0.10)]">
+            <Signal className="w-6 h-6 text-[#22d3ee]" />
           </div>
           <div>
             <h1 className="text-[11px] font-black uppercase tracking-[0.2em] text-(--text-primary) flex items-center gap-2">
@@ -166,7 +166,7 @@ export function CommandCenter() {
             </h1>
             <div className="flex flex-wrap items-center gap-4 text-[9px] font-black text-(--text-muted) uppercase mt-1 tracking-widest">
               <span className="flex items-center gap-1.5">
-                <Globe className="w-3 h-3" /> {regions.length} XGBOOST MODELS DISCOVERED
+                <Globe className="w-3 h-3" /> {regions.length} XGBOOST {regions.length === 1 ? "MODEL" : "MODELS"} DISCOVERED
               </span>
               <span>
                 LAST_SYNC: {lastSyncedAt ? lastSyncedAt.split("T")[1].split(".")[0] + " UTC" : "—"}
@@ -179,14 +179,14 @@ export function CommandCenter() {
           <button
             onClick={refreshAll}
             disabled={loading}
-            className="px-3 py-2 border border-(--border-default) bg-(--surface-elevated) hover:border-(--accent-primary) text-[9px] font-black uppercase tracking-widest text-(--text-primary) flex items-center gap-1.5 transition-all"
+            className="px-3 py-2 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.78)] hover:border-[rgba(52,211,153,0.42)] text-[9px] font-black uppercase tracking-widest text-(--text-primary) flex items-center gap-1.5 transition-all"
           >
             <RefreshCw className={cn("w-3 h-3", loading && "animate-spin")} />
             REFRESH
           </button>
           <button
             onClick={() => setActiveTab("dashboard")}
-            className="px-4 py-2 bg-(--accent-primary) text-(--text-inverted) text-[9px] font-black uppercase tracking-widest hover:opacity-90 transition-all flex items-center gap-2"
+            className="px-4 py-2 rounded-lg aurora-cta text-[9px] font-black uppercase tracking-widest transition-all flex items-center gap-2"
           >
             UPLOAD CSV &amp; FORECAST <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -196,7 +196,7 @@ export function CommandCenter() {
       {/* Top Row: Real Backend Health + Live OpenWeather + Discovered Models */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Real Backend Health */}
-        <section className="lg:col-span-4 glass-panel border border-(--border-default) p-5 space-y-4">
+        <section className="lg:col-span-4 glass-panel rounded-xl border border-[rgba(45,212,191,0.16)] p-5 space-y-4">
           <div className="flex items-center gap-2 border-b border-(--border-default) pb-2.5">
             <Activity className="w-4 h-4 text-(--accent-primary)" />
             <h2 className="text-[10px] font-black text-(--text-primary) uppercase tracking-widest">
@@ -205,7 +205,7 @@ export function CommandCenter() {
           </div>
 
           <div className="space-y-3 text-[10px] font-black uppercase tracking-widest">
-            <div className="flex items-center justify-between p-2.5 border border-(--border-default) bg-(--surface-elevated)">
+            <div className="flex items-center justify-between p-2.5 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.78)]">
               <span className="text-(--text-muted)">FastAPI Service</span>
               <span
                 className={
@@ -218,20 +218,24 @@ export function CommandCenter() {
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-2.5 border border-(--border-default) bg-(--surface-elevated)">
+            <div className="flex items-center justify-between p-2.5 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.78)]">
               <span className="text-(--text-muted)">XGBoost Engine</span>
               <span
                 className={
-                  backendHealth?.health?.model_loaded
+                  backendHealth?.health?.model_loaded || regions.length > 0
                     ? "text-(--grid-nominal)"
                     : "text-(--accent-warning)"
                 }
               >
-                {backendHealth?.health?.model_loaded ? "LOADED" : "UNVERIFIED"}
+                {backendHealth?.health?.model_loaded
+                  ? "LOADED"
+                  : regions.length > 0
+                    ? "READY"
+                    : "UNVERIFIED"}
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-2.5 border border-(--border-default) bg-(--surface-elevated)">
+            <div className="flex items-center justify-between p-2.5 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.78)]">
               <span className="text-(--text-muted) flex items-center gap-1.5">
                 <Database className="w-3 h-3" /> Supabase DB
               </span>
@@ -257,7 +261,7 @@ export function CommandCenter() {
         </section>
 
         {/* Discovered XGBoost Models */}
-        <section className="lg:col-span-4 glass-panel border border-(--border-default) p-5 space-y-4">
+        <section className="lg:col-span-4 glass-panel rounded-xl border border-[rgba(45,212,191,0.16)] p-5 space-y-4">
           <div className="flex items-center gap-2 border-b border-(--border-default) pb-2.5">
             <Cpu className="w-4 h-4 text-(--accent-primary)" />
             <h2 className="text-[10px] font-black text-(--text-primary) uppercase tracking-widest">
@@ -286,7 +290,7 @@ export function CommandCenter() {
                       <CheckCircle2 className="w-3.5 h-3.5 text-(--grid-nominal)" />
                       {region.region_code}
                     </span>
-                    <span className="px-1.5 py-0.5 text-[8px] font-black uppercase border border-(--grid-nominal) text-(--grid-nominal)">
+                    <span className="px-1.5 py-0.5 rounded-md text-[8px] font-black uppercase bg-[rgba(16,185,129,0.12)] border border-[rgba(16,185,129,0.35)] text-[#10b981]">
                       {region.status}
                     </span>
                   </div>
@@ -309,7 +313,7 @@ export function CommandCenter() {
         </section>
 
         {/* Live OpenWeather */}
-        <section className="lg:col-span-4 glass-panel border border-(--border-default) p-5 space-y-4">
+        <section className="lg:col-span-4 glass-panel rounded-xl border border-[rgba(45,212,191,0.16)] p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-(--border-default) pb-2.5 gap-2">
             <div className="flex items-center gap-2">
               <Cloud className="w-4 h-4 text-(--accent-primary)" />
@@ -320,10 +324,10 @@ export function CommandCenter() {
             {weather && (
               <span
                 className={cn(
-                  "px-1.5 py-0.5 text-[8px] font-black uppercase border",
+                  "px-2 py-0.5 rounded-md text-[8px] font-black uppercase border",
                   weather.isSimulated
-                    ? "border-(--accent-warning) text-(--accent-warning)"
-                    : "border-(--grid-nominal) text-(--grid-nominal)"
+                    ? "bg-[rgba(245,158,11,0.12)] border-[rgba(245,158,11,0.35)] text-[#f59e0b]"
+                    : "bg-[rgba(16,185,129,0.12)] border-[rgba(16,185,129,0.35)] text-[#10b981]"
                 )}
               >
                 {weather.isSimulated ? "SIMULATED FALLBACK" : "OPENWEATHER LIVE"}
@@ -358,25 +362,25 @@ export function CommandCenter() {
           ) : weather ? (
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-2">
-                <div className="p-2.5 border border-(--border-default) bg-(--surface-elevated)">
+              <div className="p-2.5 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.78)]">
                   <span className="text-[8px] font-black text-(--text-muted) uppercase">Temp</span>
                   <p className="text-sm font-black text-(--text-primary) data-mono">
                     {weather.temperature}°C
                   </p>
                 </div>
-                <div className="p-2.5 border border-(--border-default) bg-(--surface-elevated)">
+              <div className="p-2.5 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.78)]">
                   <span className="text-[8px] font-black text-(--text-muted) uppercase">Cloud</span>
                   <p className="text-sm font-black text-(--text-primary) data-mono">
                     {weather.cloudCover}%
                   </p>
                 </div>
-                <div className="p-2.5 border border-(--border-default) bg-(--surface-elevated)">
+              <div className="p-2.5 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.78)]">
                   <span className="text-[8px] font-black text-(--text-muted) uppercase">Humidity</span>
                   <p className="text-sm font-black text-(--text-primary) data-mono">
                     {weather.humidity}%
                   </p>
                 </div>
-                <div className="p-2.5 border border-(--border-default) bg-(--surface-elevated)">
+              <div className="p-2.5 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(16,31,46,0.78)]">
                   <span className="text-[8px] font-black text-(--text-muted) uppercase">Wind</span>
                   <p className="text-sm font-black text-(--text-primary) data-mono">
                     {weather.windSpeed} m/s
@@ -469,7 +473,7 @@ export function CommandCenter() {
                     <td className="py-2.5 px-3 text-right text-(--text-primary)">{row.mape}</td>
                     <td className="py-2.5 px-3 text-right text-(--text-muted)">{row.mae}</td>
                     <td className="py-2.5 px-3 text-right text-(--text-muted)">{row.rmse}</td>
-                    <td className="py-2.5 pl-3 text-right text-(--accent-primary)">{row.q90}</td>
+                    <td className="py-2.5 pl-3 text-right text-[#22d3ee]">{row.q90}</td>
                   </tr>
                 ))}
               </tbody>

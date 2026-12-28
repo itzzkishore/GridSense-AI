@@ -45,21 +45,21 @@ export function Header() {
 
   return (
     <>
-      {/* Industrial Header Bar */}
-      <header className="fixed top-0 left-0 right-0 z-50 h-16 bg-(--background)/80 backdrop-blur-md border-b border-(--border-default)">
+      {/* Frosted Glass Header Bar */}
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 bg-[rgba(6,13,20,0.78)] backdrop-blur-md border-b border-[rgba(45,212,191,0.16)]">
         <div className="max-w-7xl mx-auto h-full px-4 md:px-6 flex items-center justify-between gap-4">
 
           {/* Logo + Name */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-8 h-8 flex items-center justify-center bg-(--accent-primary) shadow-[0_0_15px_rgba(0,229,255,0.3)]">
-              <Zap className="w-5 h-5 text-(--text-inverted)" />
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center aurora-gradient shadow-[0_0_18px_rgba(16,185,129,0.32)]">
+              <Zap className="w-5 h-5 text-[#041218]" />
             </div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-(--text-primary) headline hidden sm:block whitespace-nowrap">
-              GRIDSENSE <span className="text-(--accent-primary)">AI</span>
+            <span className="text-[11px] font-black uppercase tracking-widest text-(--text-primary) headline hidden sm:block whitespace-nowrap">
+              GRIDSENSE <span className="aurora-text">AI</span>
             </span>
           </div>
 
-          {/* Center: Industrial Tab Navigation - Desktop */}
+          {/* Center: Aurora Tab Navigation - Desktop */}
           <div className="hidden md:flex items-center h-full">
             <nav className="flex items-center h-full gap-1">
               {TABS.map((tab) => {
@@ -70,14 +70,20 @@ export function Header() {
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
                     className={cn(
-                      "h-full flex items-center gap-2 px-3 border-b-2 transition-all duration-200 text-[10px] font-black uppercase tracking-widest whitespace-nowrap",
+                      "relative h-full flex items-center gap-2 px-4 transition-all duration-200 text-[10px] font-black uppercase tracking-widest whitespace-nowrap",
                       isActive
-                        ? "border-(--accent-primary) text-(--accent-primary) bg-(--accent-primary)/5"
-                        : "border-transparent text-(--text-muted) hover:text-(--text-primary) hover:bg-(--surface-elevated)"
+                        ? "text-[#22d3ee] bg-[linear-gradient(180deg,transparent_0%,rgba(16,185,129,0.10)_100%)]"
+                        : "text-(--text-secondary) hover:text-(--text-primary) hover:bg-[rgba(16,31,46,0.45)]"
                     )}
                   >
                     <Icon className="w-3.5 h-3.5" />
                     <span>{tab.label}</span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 right-0 bottom-0 h-[2px] aurora-gradient"
+                      />
+                    )}
                   </button>
                 )
               })}
@@ -97,10 +103,10 @@ export function Header() {
                 onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
                 aria-label="Open operator profile menu"
                 aria-expanded={isProfileMenuOpen}
-                className="flex items-center gap-2 px-3 py-1.5 border border-(--border-default) hover:border-(--accent-primary) transition-all"
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[rgba(45,212,191,0.16)] bg-[rgba(11,22,33,0.72)] hover:border-[rgba(52,211,153,0.42)] transition-all"
               >
-                <div className="w-6 h-6 bg-(--accent-secondary) flex items-center justify-center">
-                  <User className="w-3.5 h-3.5 text-(--text-inverted)" />
+                <div className="w-6 h-6 rounded-md bg-[#f59e0b] flex items-center justify-center">
+                  <User className="w-3.5 h-3.5 text-[#041218]" />
                 </div>
                 <span className="text-[10px] font-black text-(--text-primary) uppercase tracking-widest hidden lg:inline">
                   {user?.email?.split('@')[0] || "Operator"}
@@ -109,8 +115,8 @@ export function Header() {
 
               {/* Dropdown Menu */}
               {isProfileMenuOpen && (
-                <div className="absolute right-0 top-full mt-1 w-56 p-2 bg-(--surface) border border-(--border-default) shadow-2xl z-50 animate-fade-in">
-                  <div className="p-3 mb-2 bg-(--background)">
+                <div className="absolute right-0 top-full mt-2 w-56 p-2 rounded-xl glass-panel border border-[rgba(45,212,191,0.22)] shadow-2xl z-50 animate-fade-in">
+                  <div className="p-3 mb-2 rounded-lg bg-[rgba(16,31,46,0.78)]">
                     <p className="text-[10px] font-black text-(--accent-primary) uppercase tracking-widest mb-1">Grid Operator</p>
                     <p className="text-[9px] font-black uppercase tracking-widest text-(--text-primary) truncate font-mono">{user?.email}</p>
                   </div>

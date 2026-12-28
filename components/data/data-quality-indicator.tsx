@@ -30,10 +30,10 @@ const SEVERITY_CONFIG: Record<'positive' | 'informational' | 'blocking', {
 }> = {
     'positive': {
         icon: CheckCircle,
-        bgColor: 'bg-(--accent-success)/5',
-        borderColor: 'border-(--accent-success)/20',
-        iconColor: 'text-(--accent-success)',
-        textColor: 'text-(--accent-success)',
+        bgColor: 'bg-[rgba(16,185,129,0.10)]',
+        borderColor: 'border-[rgba(16,185,129,0.32)]',
+        iconColor: 'text-[#10b981]',
+        textColor: 'text-[#10b981]',
     },
     'informational': {
         icon: Info,
@@ -66,7 +66,7 @@ export function DataQualityIndicator({ className, showDetails = false }: DataQua
 
     return (
         <div className={cn(
-            "rounded-none border transition-all",
+            "rounded-xl border backdrop-blur-md transition-all",
             config.bgColor,
             config.borderColor,
             className
