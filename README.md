@@ -3,7 +3,7 @@
 <h1>GridSense AI — Tamil Nadu Short-Term Electricity Load Forecasting</h1>
 
 <p>
-  <strong>AI focused, production-minded load forecasting platform for Tamil Nadu (<code>SOUTH_TN_TNEB</code>) built with 96 direct XGBoost regressors, conformal Q10–Q90 uncertainty intervals, FastAPI, Next.js 15, live OpenWeather telemetry, and a Groq LLM grid assistant.</strong>
+  <strong>A focused, production-minded load forecasting platform for Tamil Nadu (<code>SOUTH_TN_TNEB</code>) built with 96 direct XGBoost regressors, conformal Q10–Q90 uncertainty intervals, FastAPI, Next.js 15, live OpenWeather telemetry, and a Groq LLM grid assistant.</strong>
 </p>
 
 <p>
